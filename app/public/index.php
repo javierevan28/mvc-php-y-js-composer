@@ -1,23 +1,23 @@
 <?php
 
-require_once __DIR__ . '/../controllers/UsuarioController.php';
+require_once __DIR__ . '/../controllers/UserController.php';
 
-$controller = new UsuarioController();
+$controller = new UserController();
 
-$accion = $_GET['action'] ?? 'index';
+$action = $_GET['action'] ?? 'index';
 
-switch ($accion) {
+switch ($action) {
 
-    case 'crear':
-        $controller->crear();
+    case 'create':
+        $controller->create();
         break;
 
-    case 'editar':
-        $controller->editar();
+    case 'edit':
+        $controller->edit();
         break;
 
-    case 'eliminar':
-        $controller->eliminar();
+    case 'delete':
+        $controller->delete();
         break;
 
     case 'index':

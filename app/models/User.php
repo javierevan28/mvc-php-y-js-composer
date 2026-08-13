@@ -1,8 +1,8 @@
 <?php
 
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/Database.php';
 
-class Usuario
+class User
 {
     private PDO $db;
 
@@ -12,33 +12,36 @@ class Usuario
         $this->db = $database->connect();
     }
 
-    public function obtenerTodos(): array
+    // Get all users, newest first
+    public function getAll(): array
     {
-        $sql = "SELECT * FROM usuarios ORDER BY id DESC";
+        $sql = "SELECT id, nombre AS name, correo AS email, edad AS age
+                FROM usuarios
+                ORDER BY id DESC";
 
         $stmt = $this->db->query($sql);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function obtenerPorId(int $id): ?array
+    // Get a single user by id
+    public function getById(int $id): ?array
     {
-        $sql = "SELECT * FROM usuarios WHERE id = ?";
+        $sql = "SELECT id, nombre AS name, correo AS email, edad AS age
+                FROM usuarios
+                WHERE id = ?";
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute([$id]);
 
-        $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        return $usuario ?: null;
+        return $user ?: null;
     }
 
-    public function crear(
-        string $nombre,
-        string $correo,
-        int $edad
-    ): bool {
-
+    // Create a new user
+    public function create(string $name, string $email, int $age): bool
+    {
         $sql = "
             INSERT INTO usuarios
             (nombre, correo, edad)
@@ -48,19 +51,15 @@ class Usuario
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute([
-            $nombre,
-            $correo,
-            $edad
+            $name,
+            $email,
+            $age
         ]);
     }
 
-    public function actualizar(
-        int $id,
-        string $nombre,
-        string $correo,
-        int $edad
-    ): bool {
-
+    // Update an existing user
+    public function update(int $id, string $name, string $email, int $age): bool
+    {
         $sql = "
             UPDATE usuarios
             SET nombre = ?, correo = ?, edad = ?
@@ -70,14 +69,15 @@ class Usuario
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute([
-            $nombre,
-            $correo,
-            $edad,
+            $name,
+            $email,
+            $age,
             $id
         ]);
     }
 
-    public function eliminar(int $id): bool
+    // Delete a user
+    public function delete(int $id): bool
     {
         $sql = "DELETE FROM usuarios WHERE id = ?";
 

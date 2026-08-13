@@ -267,11 +267,55 @@ input:focus {
         0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
+/* Input marcado como inválido por FormController.js */
+input.error {
+    border-color: var(--danger);
+}
+
+input.error:focus {
+    box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* Mensaje de error debajo de cada campo (span.field-error) */
+.field-error {
+    display: block;
+
+    color: var(--danger-dark);
+
+    font-size: 12px;
+
+    margin-top: 6px;
+
+    min-height: 14px;
+}
+
 .form-actions {
     display: flex;
     gap: 10px;
 
     margin-top: 28px;
+}
+
+/* Mensaje general del formulario (div.form-message) */
+.form-message {
+    margin-bottom: 18px;
+
+    font-size: 14px;
+
+    font-weight: 650;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.error {
+    color: var(--danger-dark);
+}
+
+.form-message.success {
+    color: #047857;
 }
 
 /* =========================

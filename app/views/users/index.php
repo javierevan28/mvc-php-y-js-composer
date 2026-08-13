@@ -19,7 +19,6 @@
     </div>
 </header>
 
-
 <main class="container">
     <div class="card">
         <div class="card-header">
@@ -29,10 +28,10 @@
                     Administra los usuarios registrados
                 </div>
             </div>
-            <a href="/?action=crear" class="btn btn-primary" >+ Nuevo usuario</a>
+            <a href="/?action=create" class="btn btn-primary">+ Nuevo usuario</a>
         </div>
 
-        <?php if (empty($usuarios)): ?>
+        <?php if (empty($users)): ?>
             <div class="empty">
                 No hay usuarios registrados.
             </div>
@@ -50,27 +49,23 @@
                         </tr>
                     </thead>
                     <tbody>
-                    <?php foreach ($usuarios as $usuario): ?>
+                    <?php foreach ($users as $user): ?>
                         <tr>
                             <td data-label="ID">
-                                #<?= $usuario['id'] ?>
+                                #<?= $user['id'] ?>
                             </td>
                             <td data-label="Usuario">
                                 <div class="user-name">
-                                    <?= htmlspecialchars(
-                                        $usuario['nombre']
-                                    ) ?>
+                                    <?= htmlspecialchars($user['name']) ?>
                                 </div>
                             </td>
                             <td data-label="Correo">
                                 <div class="user-email">
-                                    <?= htmlspecialchars(
-                                        $usuario['correo']
-                                    ) ?>
+                                    <?= htmlspecialchars($user['email']) ?>
                                 </div>
                             </td>
                             <td data-label="Edad">
-                                <?= $usuario['edad'] ?> años
+                                <?= $user['age'] ?> años
                             </td>
                             <td data-label="Estado">
                                 <span class="badge">
@@ -79,10 +74,11 @@
                             </td>
                             <td data-label="Acciones">
                                 <div class="actions">
-                                    <a href="/?action=editar&id=<?= $usuario['id'] ?>" class="btn btn-edit">
+                                    <a href="/?action=edit&id=<?= $user['id'] ?>" class="btn btn-edit">
                                         Editar
                                     </a>
-                                    <a href="/?action=eliminar&id=<?= $usuario['id'] ?>" class="btn btn-danger" onclick="return confirm('¿Eliminar este usuario?')">
+                                    <!-- Sin onclick inline: la confirmación se hará con JS externo (paso 3) -->
+                                    <a href="/?action=delete&id=<?= $user['id'] ?>" class="btn btn-danger btn-delete">
                                         Eliminar
                                     </a>
                                 </div>
@@ -98,5 +94,6 @@
         PHP + PDO + MVC + MySQL + Docker
     </footer>
 </main>
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>

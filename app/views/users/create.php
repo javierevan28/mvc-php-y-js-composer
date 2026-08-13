@@ -26,7 +26,7 @@
     <div class="card">
         <div class="card-header">
             <div>
-                <div class="card-title"> Crear usuario</div>
+                <div class="card-title">Crear usuario</div>
                 <div class="card-description">
                     Registra un nuevo usuario en el sistema
                 </div>
@@ -34,22 +34,29 @@
         </div>
 
         <div class="form-container">
-            <form method="POST" action="/?action=crear" >
+            <!-- Clase "user-form" para que el JS de validación (paso 3) enganche por clase, no por id -->
+            <form method="POST" action="/?action=create" class="user-form" novalidate>
+
+                <div class="form-message"></div>
+
                 <div class="form-group">
-                    <label for="nombre">Nombre</label>
-                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" equired>
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="Ej. Juan Pérez" required>
+                    <span class="field-error"></span>
                 </div>
                 <div class="form-group">
-                    <label for="correo">Correo electrónico</label>
-                    <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="ejemplo@correo.com" required>
+                    <span class="field-error"></span>
                 </div>
                 <div class="form-group">
-                    <label for="edad">Edad</label>
-                    <input type="number" id="edad" name="edad" placeholder="Ej. 25" min="1" max="120" required>
+                    <label for="age">Edad</label>
+                    <input type="number" id="age" name="age" class="form-input" placeholder="Ej. 25" min="1" max="120" required>
+                    <span class="field-error"></span>
                 </div>
                 <div class="form-actions">
-                    <button type="submit" class="btn btn-primary"> Guardar usuario </button>
-                    <a href="/" class="btn btn-edit">Cancelar </a>
+                    <button type="submit" class="btn btn-primary">Guardar usuario</button>
+                    <a href="/" class="btn btn-edit">Cancelar</a>
                 </div>
             </form>
         </div>
@@ -61,5 +68,6 @@
         CRUD PHP + PDO + MySQL + Docker
     </div>
 </footer>
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>

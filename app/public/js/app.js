@@ -1,9 +1,10 @@
 import FormView from './views/FormView.js';
 import FormController from './controllers/FormController.js';
+import ConfirmModal from './components/ConfirmModal.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Solo hay .user-form en create.php y edit.php; en index.php no existe, y está bien
+    // Solo hay .user-form en create.php y edit.php
     const formElement = document.querySelector('.user-form');
 
     if (formElement) {
@@ -11,13 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
         new FormController(view);
     }
 
-    // Confirmación de borrado (reemplaza el onclick inline que tenía la vista index)
+    // Modal de confirmación para eliminar (solo existe en index.php)
+    const modal = new ConfirmModal();
+
     document.querySelectorAll('.btn-delete').forEach(link => {
         link.addEventListener('click', (event) => {
-            const confirmed = confirm('¿Eliminar este usuario?');
-            if (!confirmed) {
-                event.preventDefault();
-            }
+            event.preventDefault();
+
+            modal.open(() => {
+                // Si el usuario confirma, ahí sí navegamos al link de eliminar
+                window.location.href = link.href;
+            });
         });
     });
 });

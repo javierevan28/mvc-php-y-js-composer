@@ -94,6 +94,19 @@
         PHP + PDO + MVC + MySQL + Docker
     </footer>
 </main>
+<!-- Modal de confirmación para eliminar, reemplaza al confirm() nativo -->
+<div class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-title">Eliminar usuario</div>
+        <div class="modal-text">
+            ¿Seguro que quieres eliminar este usuario? Esta acción no se puede deshacer.
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-edit modal-cancel">Cancelar</button>
+            <button type="button" class="btn btn-danger modal-confirm">Eliminar</button>
+        </div>
+    </div>
+</div>
 <script type="module" src="/js/app.js"></script>
 </body>
 </html>

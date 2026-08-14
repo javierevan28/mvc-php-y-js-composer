@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"Tests\\Models\\UserTest::testCreateAndGetById":0.063,"Tests\\Models\\UserTest::testUpdate":0.024,"Tests\\Models\\UserTest::testDelete":0.019,"Tests\\Models\\UserTest::testGetByIdReturnsNullWhenUserDoesNotExist":0.001}}

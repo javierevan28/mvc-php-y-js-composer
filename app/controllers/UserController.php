@@ -1,14 +1,19 @@
 <?php
 
-require_once __DIR__ . '/../models/User.php';
+namespace App\Controllers;
+
+use App\Models\User;
+use App\Models\Validator;
 
 class UserController
 {
     private User $user;
+    private Validator $validator;
 
     public function __construct()
     {
         $this->user = new User();
+        $this->validator = new Validator();
     }
 
     // Show the users list
@@ -28,8 +33,8 @@ class UserController
             $email = trim($_POST['email'] ?? '');
             $age = (int) ($_POST['age'] ?? 0);
 
-            if ($name === '' || $email === '' || $age <= 0) {
-                die('Invalid data');
+            if (!$this->validator->validateUser($name, $email, $age)) {
+                die($this->validator->getFirstError());
             }
 
             $result = $this->user->create($name, $email, $age);
@@ -61,8 +66,8 @@ class UserController
             $email = trim($_POST['email'] ?? '');
             $age = (int) ($_POST['age'] ?? 0);
 
-            if ($name === '' || $email === '' || $age <= 0) {
-                die('Invalid data');
+            if (!$this->validator->validateUser($name, $email, $age)) {
+                die($this->validator->getFirstError());
             }
 
             $result = $this->user->update($id, $name, $email, $age);

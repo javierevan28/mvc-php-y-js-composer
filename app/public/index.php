@@ -1,6 +1,9 @@
 <?php
 
-require_once __DIR__ . '/../controllers/UserController.php';
+// Carga el autoloader de Composer: ya no hay require_once manuales
+require __DIR__ . '/../vendor/autoload.php';
+
+use App\Controllers\UserController;
 
 $controller = new UserController();
 
